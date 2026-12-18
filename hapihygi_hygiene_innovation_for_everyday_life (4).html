@@ -1,0 +1,3369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HapiHygi® — Hygiene Innovation for Everyday Life</title>
+  <meta name="description" content="HapiHygi Innovations Private Limited — Smart antibacterial robotic public-restroom hygiene (Hygiseat), UV-C disinfection, 3D printing, CAD & PCB designing, product prototyping, and antimicrobial water-repellent materials." />
+  <link id="dynamicFavicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231B7298'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='34'>H</text></svg>" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS & RESET (100% Self-Contained, Zero CDNs)
+       ========================================================= */
+    :root {
+      --bg-white: #FFFFFF;
+      --ice-tint: #F4F9FC;
+      --ice-tint-2: #E6F2F8;
+      --brand-blue: #1B7298;
+      --brand-blue-dark: #145978;
+      --brand-sky: #2990BC;
+      --brand-navy: #122B3D;
+      --brand-navy-mid: #1A3B52;
+      --border-light: #DCE8F0;
+      --text-body: #425A6C;
+      --text-muted: #657D8F;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 2px 10px rgba(18, 43, 61, 0.05);
+      --shadow-md: 0 10px 28px rgba(18, 43, 61, 0.09);
+      --shadow-lg: 0 22px 48px rgba(18, 43, 61, 0.16);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 176px;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-white);
+      color: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       TYPOGRAPHY & BUTTONS
+       ========================================================= */
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--brand-blue);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: var(--brand-navy);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-body);
+      max-width: 680px;
+      margin-top: 10px;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-pad {
+      padding: 76px 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.82rem;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-blue);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(27, 114, 152, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-blue-dark);
+    }
+
+    .btn-navy {
+      background-color: var(--brand-navy);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(18, 43, 61, 0.18);
+    }
+
+    .btn-navy:hover {
+      background-color: var(--brand-blue);
+    }
+
+    .btn-outline-blue {
+      background-color: #FFFFFF;
+      color: var(--brand-blue);
+      border: 1.5px solid var(--brand-blue);
+    }
+
+    .btn-outline-blue:hover {
+      background-color: var(--brand-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-outline-navy {
+      background-color: #FFFFFF;
+      color: var(--brand-navy);
+      border: 1.5px solid var(--border-light);
+    }
+
+    .btn-outline-navy:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+      background-color: var(--ice-tint);
+    }
+
+    .btn-white {
+      background-color: #FFFFFF;
+      color: var(--brand-navy);
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-white:hover {
+      background-color: var(--ice-tint);
+    }
+
+    /* =========================================================
+       1. STICKY WHITE NAVBAR & 150PX INLINE LOGO SLOT
+       ========================================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .navbar-inner {
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+    }
+
+    .logo-slot-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo-dropzone {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      border: 2px dashed rgba(27, 114, 152, 0.48);
+      border-radius: var(--radius-md);
+      background-color: var(--ice-tint);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .logo-dropzone:hover,
+    .logo-dropzone.drop-active {
+      background-color: var(--ice-tint-2);
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(27, 114, 152, 0.14);
+    }
+
+    .logo-dropzone svg {
+      width: 26px;
+      height: 26px;
+      color: var(--brand-blue);
+      margin-bottom: 8px;
+      pointer-events: none;
+    }
+
+    .logo-dropzone-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      line-height: 1.3;
+      pointer-events: none;
+    }
+
+    .logo-dropzone-sub {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      margin-top: 4px;
+      pointer-events: none;
+    }
+
+    .native-file-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .logo-uploaded-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--radius-sm);
+    }
+
+    .uploaded-logo-img {
+      height: 150px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .nav-logo-hover-pill {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(18, 43, 61, 0.92);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 10;
+    }
+
+    .logo-uploaded-wrap:hover .nav-logo-hover-pill,
+    .logo-uploaded-wrap:focus-within .nav-logo-hover-pill {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .pill-change-btn {
+      position: relative;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    .pill-change-btn:hover {
+      background-color: var(--brand-blue);
+    }
+
+    .pill-remove-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill-remove-btn:hover {
+      background-color: #DC2626;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--brand-navy);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2.5px;
+      background-color: var(--brand-blue);
+      border-radius: 99px;
+      transition: width 0.22s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--brand-blue);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      color: var(--brand-navy);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger-btn:hover {
+      background-color: var(--ice-tint);
+      color: var(--brand-blue);
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(18, 43, 61, 0.55);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 300px;
+      max-width: 85vw;
+      background-color: #FFFFFF;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .mobile-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--brand-navy);
+    }
+
+    .mobile-nav-list a:hover {
+      background-color: var(--ice-tint);
+      color: var(--brand-blue);
+    }
+
+    /* =========================================================
+       2. HERO SECTION (#home) — CLEAN WHITE / NAVY-BLUE SPLIT
+       ========================================================= */
+    .hero-section {
+      padding: 36px 0 44px;
+      background-color: var(--bg-white);
+    }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--ice-tint);
+      border: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--brand-sky);
+    }
+
+    .hero-title {
+      font-size: clamp(2.05rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--brand-navy);
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      color: var(--brand-blue);
+    }
+
+    .hero-sub {
+      font-size: 1.04rem;
+      color: var(--text-body);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Dark-Navy Engineering Showcase Card on Right */
+    .hero-navy-card {
+      background: linear-gradient(140deg, var(--brand-navy) 0%, #153850 60%, var(--brand-blue) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-navy-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .hero-navy-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-orb-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .hero-orb {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), rgba(41,144,188,0.35) 48%, rgba(18,43,61,0.75) 100%);
+      border: 2px solid rgba(255,255,255,0.45);
+      box-shadow: 0 0 0 10px rgba(41,144,188,0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-orb strong {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .hero-orb span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #DDF3FC;
+      margin-top: 4px;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hero-stat-box {
+      background: rgba(18, 43, 61, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .hero-stat-box strong {
+      display: block;
+      font-size: 0.72rem;
+      color: #8CD6F3;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .hero-stat-box span {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    /* 4-Pillar Feature Bar */
+    .features-bar {
+      background-color: var(--brand-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: rgba(41, 144, 188, 0.3);
+      border: 1px solid rgba(140, 214, 243, 0.35);
+      color: #8CD6F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       3. OUR PRODUCTS SECTION (#products)
+       ========================================================= */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .product-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-blue);
+    }
+
+    .product-diagram {
+      height: 200px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--ice-tint) 0%, var(--ice-tint-2) 100%);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      padding: 16px;
+    }
+
+    .spec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .spec-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      background-color: var(--ice-tint);
+      border: 1px solid var(--border-light);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .product-card h3 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      font-size: 0.94rem;
+      color: var(--text-body);
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    /* =========================================================
+       4. EXPANDED OUR PORTFOLIO SECTION (#portfolio)
+       ========================================================= */
+    .portfolio-section {
+      background-color: var(--ice-tint);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .filter-pill {
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .filter-pill.active {
+      background-color: var(--brand-navy);
+      border-color: var(--brand-navy);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .portfolio-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-blue);
+    }
+
+    .portfolio-cover {
+      position: relative;
+      height: 215px;
+      background: linear-gradient(135deg, var(--ice-tint) 0%, var(--ice-tint-2) 100%);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .portfolio-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .portfolio-card:hover .portfolio-cover img {
+      transform: scale(1.04);
+    }
+
+    .portfolio-cover-svg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .portfolio-badge-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background-color: rgba(18, 43, 61, 0.88);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.05em;
+    }
+
+    .portfolio-photo-count {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--brand-navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-light);
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 10px 16px 0;
+      background-color: #FFFFFF;
+    }
+
+    .thumb-mini {
+      height: 46px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background-color: var(--ice-tint);
+      cursor: pointer;
+    }
+
+    .thumb-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portfolio-card-body {
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .portfolio-card-body h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .portfolio-card-body p {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .subproject-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .subproject-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      background-color: var(--ice-tint);
+      border: 1px solid var(--border-light);
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    .portfolio-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Drive Fallback Box */
+    .drive-fallback {
+      width: 100%;
+      height: 100%;
+      min-height: 160px;
+      background: linear-gradient(135deg, var(--ice-tint), var(--ice-tint-2));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--brand-navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      gap: 8px;
+    }
+
+    .drive-fallback a {
+      color: var(--brand-blue);
+      text-decoration: underline;
+      font-size: 0.76rem;
+    }
+
+    /* =========================================================
+       5. ABOUT US & TECHNOLOGY SECTIONS
+       ========================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .about-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about-pillar-box {
+      background-color: var(--ice-tint);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .about-pillar-box strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-blue);
+      margin-bottom: 4px;
+    }
+
+    .about-pillar-box span {
+      font-size: 0.84rem;
+      color: var(--text-body);
+    }
+
+    .tech-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .tech-tab-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      transition: all 0.2s ease;
+    }
+
+    .tech-tab-btn:hover {
+      border-color: var(--brand-blue);
+      color: var(--brand-blue);
+    }
+
+    .tech-tab-btn.active {
+      background-color: var(--brand-navy);
+      border-color: var(--brand-navy);
+      color: #FFFFFF;
+    }
+
+    .tech-panel-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tech-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .tech-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tech-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--brand-navy);
+    }
+
+    .tech-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--brand-blue);
+      flex-shrink: 0;
+    }
+
+    .tech-visual-card {
+      background-color: var(--brand-navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid rgba(41, 144, 188, 0.45);
+    }
+
+    /* =========================================================
+       6. TEAM & COLLABORATIONS
+       ========================================================= */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .founder-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .founder-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--ice-tint-2), #FFFFFF);
+      border: 2px solid var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-monogram {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+    }
+
+    .avatar-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-hover-upload {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(18, 43, 61, 0.75);
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .avatar-wrap:hover .avatar-hover-upload {
+      opacity: 1;
+    }
+
+    .team-highlight-card {
+      background-color: var(--ice-tint);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--brand-blue);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .collab-banner {
+      background: linear-gradient(120deg, var(--brand-navy) 0%, #153D57 55%, var(--brand-blue) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 44px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .collab-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .collab-badge {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .collab-badge:hover {
+      background-color: #FFFFFF;
+      color: var(--brand-navy);
+    }
+
+    /* =========================================================
+       7. CONTACT & FOOTER
+       ========================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info-card {
+      background-color: var(--ice-tint);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .contact-item-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--ice-tint);
+      color: var(--brand-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--brand-navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background-color: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #FFFFFF;
+    }
+
+    .contact-form {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-light);
+      background-color: #FFFFFF;
+      color: var(--brand-navy);
+      font-size: 0.92rem;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(27, 114, 152, 0.14);
+    }
+
+    .form-feedback {
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .form-feedback.success {
+      background-color: var(--ice-tint);
+      border: 1px solid var(--brand-blue);
+      color: var(--brand-navy);
+    }
+
+    .form-feedback.error {
+      background-color: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+    }
+
+    .site-footer {
+      background-color: #FFFFFF;
+      border-top: 3px solid var(--brand-blue);
+      margin-top: 24px;
+    }
+
+    .footer-grid {
+      padding: 48px 0 38px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr 1.2fr 0.9fr;
+      gap: 32px;
+    }
+
+    .footer-heading {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--brand-navy);
+      margin-bottom: 14px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-blue);
+    }
+
+    .footer-bottom {
+      background-color: var(--ice-tint);
+      border-top: 1px solid var(--border-light);
+      padding: 16px 0;
+    }
+
+    .footer-bottom-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .export-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .export-link:hover {
+      color: var(--brand-blue);
+    }
+
+    /* =========================================================
+       MODALS, CATEGORY GALLERY MODAL & FULL-SCREEN LIGHTBOX
+       ========================================================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: rgba(18, 43, 61, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+      color: var(--brand-navy);
+    }
+
+    .modal-dialog.gallery-dialog {
+      max-width: 1060px;
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background-color: #FFFFFF;
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .modal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .upload-cat-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--ice-tint);
+      border: 1.5px dashed var(--brand-blue);
+      color: var(--brand-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .upload-cat-btn:hover {
+      background-color: var(--ice-tint-2);
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--ice-tint);
+      color: var(--brand-navy);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background-color: var(--brand-blue);
+      color: #FFFFFF;
+    }
+
+    .modal-body {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      font-size: 0.94rem;
+      color: var(--text-body);
+    }
+
+    .modal-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--ice-tint);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .modal-highlights li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--brand-navy);
+      font-weight: 500;
+    }
+
+    .gallery-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .gallery-subtab {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      background-color: var(--ice-tint);
+      border: 1px solid var(--border-light);
+    }
+
+    .gallery-subtab.active {
+      background-color: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #FFFFFF;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-item {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand-blue);
+    }
+
+    .gallery-img-wrap {
+      height: 190px;
+      background-color: var(--ice-tint);
+      overflow: hidden;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-caption {
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gallery-caption span.sub-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--brand-blue);
+      background-color: var(--ice-tint);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* Full-Screen Image Lightbox */
+    .lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(10, 24, 36, 0.94);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-backdrop.open {
+      display: flex;
+    }
+
+    .lightbox-topbar {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #FFFFFF;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      max-width: 92vw;
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage img {
+      max-width: 88vw;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .lightbox-nav:hover {
+      background-color: var(--brand-blue);
+    }
+
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
+
+    .lightbox-bottombar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .lightbox-drive-link {
+      color: #8CD6F3;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 1080px) {
+      .nav-links,
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .hamburger-btn {
+        display: inline-flex;
+      }
+
+      .navbar-inner {
+        min-height: 116px;
+      }
+
+      .logo-dropzone {
+        width: 110px;
+        height: 96px;
+      }
+
+      .uploaded-logo-img {
+        height: 96px;
+      }
+
+      html {
+        scroll-padding-top: 124px;
+      }
+
+      .hero-split,
+      .tech-panel,
+      .contact-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-bar,
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .section-pad {
+        padding: 54px 0;
+      }
+
+      .portfolio-grid,
+      .products-grid,
+      .about-grid,
+      .team-grid,
+      .form-row,
+      .about-pillars,
+      .features-bar,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .collab-banner {
+        padding: 30px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. STICKY WHITE NAVBAR
+       ========================================================= -->
+  <header class="navbar" id="top">
+    <div class="container">
+      <div class="navbar-inner">
+        <!-- Inline 150px Logo Upload Slot -->
+        <div class="logo-slot-wrap">
+          <div id="navLogoDropzone" class="logo-dropzone">
+            <input type="file" accept="image/*" class="native-file-overlay logo-file-input" aria-label="Upload company logo" />
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
+            </svg>
+            <span class="logo-dropzone-title">Click, drop, or Ctrl+V logo</span>
+            <span class="logo-dropzone-sub">150 × 150px</span>
+          </div>
+
+          <div id="navLogoUploadedWrap" class="logo-uploaded-wrap hidden">
+            <a href="#home" aria-label="HapiHygi Innovations Home">
+              <img id="navLogoImg" src="" alt="HapiHygi Innovations Private Limited Logo" class="uploaded-logo-img" />
+            </a>
+            <div class="nav-logo-hover-pill export-strip">
+              <span class="pill-change-btn">
+                <input type="file" accept="image/*" class="native-file-overlay logo-file-input" aria-label="Change company logo" />
+                Change Logo
+              </span>
+              <button type="button" class="pill-remove-btn" onclick="removeLogo()" aria-label="Remove logo" title="Remove logo">×</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+            <li><a href="#products" class="nav-link" data-section="products">Products</a></li>
+            <li><a href="#portfolio" class="nav-link" data-section="portfolio">Portfolio</a></li>
+            <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            <li><a href="#technology" class="nav-link" data-section="technology">Technology</a></li>
+            <li><a href="#team" class="nav-link" data-section="team">Team</a></li>
+            <li><a href="#collaborations" class="nav-link" data-section="collaborations">Collaborations</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- CTA + Hamburger -->
+        <div class="nav-actions">
+          <a href="#contact" class="btn btn-primary nav-cta-desktop">Get in Touch →</a>
+          <button type="button" id="openMobileMenu" class="hamburger-btn" aria-label="Open menu">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel">
+      <div class="mobile-drawer-header">
+        <strong style="color: var(--brand-navy); font-size: 1.05rem;">HapiHygi®</strong>
+        <button type="button" id="closeMobileMenu" class="modal-close" aria-label="Close menu">×</button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-link">Home</a></li>
+        <li><a href="#products" class="mobile-link">Products</a></li>
+        <li><a href="#portfolio" class="mobile-link">Portfolio</a></li>
+        <li><a href="#about" class="mobile-link">About</a></li>
+        <li><a href="#technology" class="mobile-link">Technology</a></li>
+        <li><a href="#team" class="mobile-link">Team</a></li>
+        <li><a href="#collaborations" class="mobile-link">Collaborations</a></li>
+        <li><a href="#contact" class="mobile-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary mobile-link" style="margin-top: auto;">Get in Touch →</a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. HERO SECTION (#home)
+       ========================================================= -->
+  <section id="home" class="hero-section">
+    <div class="container">
+      <div class="hero-split">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>HapiHygi Innovations Private Limited</span>
+          </div>
+          <h1 class="hero-title">
+            Advancing Everyday Hygiene Through <span>Science &amp; Innovation</span>
+          </h1>
+          <p class="hero-sub">
+            Engineering smart antibacterial robotic public-restroom hygiene systems, UV-C disinfection hardware, precision CAD/PCB design, 3D printing, and antimicrobial surface materials for cleaner, safer spaces.
+          </p>
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">Explore Portfolio →</a>
+            <a href="#products" class="btn btn-outline-blue">Explore Products</a>
+            <button type="button" class="btn btn-outline-navy" onclick="openModal('videoModal')">Watch Video ▶</button>
+          </div>
+        </div>
+
+        <!-- Dark-Navy Engineering Showcase Card -->
+        <div class="hero-navy-card">
+          <div class="hero-navy-inner">
+            <div class="hero-orb-row">
+              <div class="hero-orb">
+                <strong>99.9%</strong>
+                <span>Sanitization</span>
+              </div>
+              <div>
+                <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #8CD6F3;">Hardware + Surface Science</span>
+                <h2 style="font-size: 1.25rem; font-weight: 800; margin-top: 4px; line-height: 1.25;">Smart Public Hygiene &amp; Product Engineering</h2>
+              </div>
+            </div>
+            <div class="hero-stat-grid">
+              <div class="hero-stat-box">
+                <strong>Flagship System</strong>
+                <span>Hygiseat™ Robotic Care</span>
+              </div>
+              <div class="hero-stat-box">
+                <strong>Portfolio</strong>
+                <span>6 Core Capabilities</span>
+              </div>
+              <div class="hero-stat-box">
+                <strong>Disinfection</strong>
+                <span>UV-C + Antimicrobial</span>
+              </div>
+              <div class="hero-stat-box">
+                <strong>Target Venues</strong>
+                <span>Hospitals, Rail, Malls</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Pillar Feature Bar -->
+      <div class="features-bar">
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.2l1.7 1.8 3.6-3.8" />
+            </svg>
+          </span>
+          <span>Antimicrobial Protection</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5C12 3.5 6 10.2 6 14.5a6 6 0 1012 0C18 10.2 12 3.5 12 3.5z" />
+            </svg>
+          </span>
+          <span>Self-Cleaning Surfaces</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l-4 6h4l-1 4 4-6h-4l1-4z" />
+            </svg>
+          </span>
+          <span>UV-C Disinfection</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19c2-7 8-12 14-14-1 7-6 13-14 14z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19l6-6" />
+            </svg>
+          </span>
+          <span>Safer &amp; Sustainable</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. OUR PRODUCTS SECTION (#products)
+       ========================================================= -->
+  <section id="products" class="section-pad" style="padding-top: 28px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Flagship Hygiene Hardware</span>
+        <h2 class="section-title">Our Products</h2>
+        <p class="section-subtitle">
+          Science-backed sanitation products built for high-traffic public venues and everyday personal hydration.
+        </p>
+      </div>
+
+      <div class="products-grid">
+        <!-- Product 1: HapiHygi Seat™ -->
+        <article class="product-card">
+          <div class="product-diagram" aria-hidden="true">
+            <svg width="190" height="150" viewBox="0 0 190 150" fill="none">
+              <rect x="18" y="14" width="154" height="122" rx="22" fill="#FFFFFF" stroke="#DCE8F0" stroke-width="2" />
+              <ellipse cx="95" cy="76" rx="38" ry="44" fill="#E6F2F8" stroke="#122B3D" stroke-width="3" />
+              <ellipse cx="95" cy="78" rx="21" ry="26" fill="#FFFFFF" stroke="#1B7298" stroke-width="2.5" />
+              <line x1="56" y1="45" x2="134" y2="45" stroke="#2990BC" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 5" />
+              <circle cx="140" cy="34" r="7" fill="#1B7298" />
+            </svg>
+          </div>
+          <div class="spec-tags">
+            <span class="spec-tag">Robotic Wiping</span>
+            <span class="spec-tag">Antimicrobial Surface</span>
+            <span class="spec-tag">Public Spaces</span>
+          </div>
+          <h3>HapiHygi Seat™</h3>
+          <p>
+            Antibacterial automated robotic toilet seat cleaning system engineered for high-traffic public spaces including railway stations, hospitals, hotels, schools, and malls.
+          </p>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="openModal('seatModal')">Learn More →</button>
+          </div>
+        </article>
+
+        <!-- Product 2: HapiHygi Bottle™ -->
+        <article class="product-card">
+          <div class="product-diagram" aria-hidden="true">
+            <svg width="190" height="150" viewBox="0 0 190 150" fill="none">
+              <rect x="18" y="14" width="154" height="122" rx="22" fill="#FFFFFF" stroke="#DCE8F0" stroke-width="2" />
+              <rect x="80" y="24" width="30" height="15" rx="4" fill="#122B3D" />
+              <rect x="70" y="39" width="50" height="80" rx="14" fill="#E6F2F8" stroke="#122B3D" stroke-width="3" />
+              <line x1="95" y1="46" x2="95" y2="112" stroke="#2990BC" stroke-width="4" stroke-linecap="round" />
+              <circle cx="95" cy="78" r="16" stroke="#1B7298" stroke-width="1.8" stroke-dasharray="3 3" />
+            </svg>
+          </div>
+          <div class="spec-tags">
+            <span class="spec-tag">UV-C LED</span>
+            <span class="spec-tag">Chemical-Free</span>
+            <span class="spec-tag">Smart Hydration</span>
+          </div>
+          <h3>HapiHygi Bottle™</h3>
+          <p>
+            A UV-C based self-disinfecting water bottle designed for safe, chemical-free, on-the-go hydration with effortless one-touch sanitization.
+          </p>
+          <div>
+            <button type="button" class="btn btn-primary" onclick="openModal('bottleModal')">Learn More →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. EXPANDED OUR PORTFOLIO SECTION (#portfolio)
+       ========================================================= -->
+  <section id="portfolio" class="section-pad portfolio-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Real Project Showcase &amp; Engineering Capabilities</span>
+        <h2 class="section-title">Our Portfolio</h2>
+        <p class="section-subtitle">
+          Explore our 6 core domains featuring real hardware builds, 3D printed parts, CAD mechanical assemblies, custom PCBs, and functional prototypes. Click any category card to browse its full photo gallery.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="portfolioFilterPills" class="filter-pills" role="tablist" aria-label="Portfolio Category Filter"></div>
+
+      <!-- 6 Rich Portfolio Category Cards (Rendered Dynamically by JS) -->
+      <div id="portfolioGrid" class="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. ABOUT US & TECHNOLOGY SECTIONS
+       ========================================================= -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Who We Are</span>
+        <h2 class="section-title">About HapiHygi Innovations</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <div>
+            <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 12px;">Our Motive</h3>
+            <p>
+              To make everyday hygiene smarter, safer and more accessible by combining science, technology and user-centric design.
+            </p>
+          </div>
+          <div class="about-pillars">
+            <div class="about-pillar-box">
+              <strong>Vision</strong>
+              <span>Setting a trusted, science-driven standard for public and personal hygiene.</span>
+            </div>
+            <div class="about-pillar-box">
+              <strong>Mission</strong>
+              <span>Delivering durable, sustainable antimicrobial and UV-C hardware for everyday life.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <div>
+            <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 12px;">The HapiHygi Story</h3>
+            <p>
+              HapiHygi Innovations was born from a simple belief — hygiene should be effortless, effective and a part of everyday life. From Gujarat, India, our team unites mechanical design, embedded electronics, and surface science.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-navy" onclick="openModal('storyModal')">Read Our Journey →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="technology" class="section-pad" style="padding-top: 12px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Science &amp; Engineering</span>
+        <h2 class="section-title">Technology Behind HapiHygi</h2>
+      </div>
+
+      <div class="tech-tabs" role="tablist" aria-label="Technology Tabs">
+        <button type="button" class="tech-tab-btn active" role="tab" aria-selected="true" data-tab="uvc">UV-C Disinfection</button>
+        <button type="button" class="tech-tab-btn" role="tab" aria-selected="false" data-tab="coatings">Antimicrobial &amp; Self-Cleaning Coatings</button>
+        <button type="button" class="tech-tab-btn" role="tab" aria-selected="false" data-tab="validation">Validation &amp; Testing</button>
+      </div>
+
+      <div class="tech-panel-box">
+        <!-- Tab 1 -->
+        <div id="tab-uvc" class="tech-panel">
+          <div>
+            <span class="spec-tag" style="display: inline-block; margin-bottom: 12px;">260–280 nm Germicidal Wavelength</span>
+            <h3 style="font-size: 1.45rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 10px;">Chemical-Free UV-C Disinfection</h3>
+            <p>
+              Targeted UV-C wavelengths disrupt microbial DNA and RNA bonds rapidly, neutralizing pathogens without harsh chemical disinfectants, odors, or residues.
+            </p>
+            <ul class="tech-list">
+              <li><span class="tech-dot"></span>Rapid automated disinfection cycle</li>
+              <li><span class="tech-dot"></span>Zero chemical byproducts or consumable refills</li>
+              <li><span class="tech-dot"></span>Enclosed safety interlocks for reliable operation</li>
+            </ul>
+          </div>
+          <div class="tech-visual-card">
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: #DDF3FC;">
+              <span>Germicidal UV-C Window</span>
+              <span style="color: #8CD6F3;">260–280 nm</span>
+            </div>
+            <div style="height: 12px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; margin: 16px 0 10px;">
+              <div style="width: 34%; margin-left: 24%; height: 100%; background: linear-gradient(90deg, #1B7298, #6BD0F5);"></div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.14);">
+              <div><strong style="font-size: 1.45rem; color: #8CD6F3; display: block;">99.9%</strong><span style="font-size: 0.76rem; color: #DCEEF7;">Pathogen Reduction</span></div>
+              <div><strong style="font-size: 1.45rem; color: #FFFFFF; display: block;">0%</strong><span style="font-size: 0.76rem; color: #DCEEF7;">Chemical Residue</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div id="tab-coatings" class="tech-panel hidden">
+          <div>
+            <span class="spec-tag" style="display: inline-block; margin-bottom: 12px;">Hydrophobic Surface Barrier</span>
+            <h3 style="font-size: 1.45rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 10px;">Antimicrobial &amp; Self-Cleaning Coatings</h3>
+            <p>
+              Engineered hydrophobic, water-repellent coatings prevent moisture and contaminants from adhering while providing sustained microbial inhibition between cleaning cycles.
+            </p>
+            <ul class="tech-list">
+              <li><span class="tech-dot"></span>Water-repellent barrier sheds droplets &amp; residues</li>
+              <li><span class="tech-dot"></span>Sustained antimicrobial surface inhibition</li>
+              <li><span class="tech-dot"></span>Abrasion-resistant for high-traffic public facilities</li>
+            </ul>
+          </div>
+          <div class="tech-visual-card">
+            <strong style="display: block; font-size: 0.8rem; color: #8CD6F3; margin-bottom: 12px; text-transform: uppercase;">Multi-Layer Surface Architecture</strong>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem;">
+              <div style="padding: 11px 14px; border-radius: 10px; background: rgba(41,144,188,0.42); display: flex; justify-content: space-between;"><strong>1. Hydrophobic Top Barrier</strong><span>Repels Water</span></div>
+              <div style="padding: 11px 14px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; justify-content: space-between;"><strong>2. Active Antimicrobial Layer</strong><span>Inhibits Biofilm</span></div>
+              <div style="padding: 11px 14px; border-radius: 10px; background: rgba(255,255,255,0.05); display: flex; justify-content: space-between;"><strong>3. Structural Substrate</strong><span>High-Traffic Ready</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3 -->
+        <div id="tab-validation" class="tech-panel hidden">
+          <div>
+            <span class="spec-tag" style="display: inline-block; margin-bottom: 12px;">Non-Confidential Overview</span>
+            <h3 style="font-size: 1.45rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 10px;">Validation &amp; Testing Protocols</h3>
+            <p>
+              Every HapiHygi® system undergoes structured microbiological efficacy assays, optical UV-C dose characterization, and mechanical endurance testing to verify field reliability.
+            </p>
+            <ul class="tech-list">
+              <li><span class="tech-dot"></span>Standardized microbiological efficacy testing</li>
+              <li><span class="tech-dot"></span>UV-C irradiance &amp; wavelength characterization</li>
+              <li><span class="tech-dot"></span>High-cycle mechanical durability &amp; pilot validation</li>
+            </ul>
+          </div>
+          <div class="tech-visual-card">
+            <strong style="display: block; font-size: 0.8rem; color: #8CD6F3; margin-bottom: 12px; text-transform: uppercase;">Core Validation Tracks</strong>
+            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.82rem;">
+              <div style="padding: 11px 14px; border-radius: 10px; background: rgba(255,255,255,0.08);"><strong>Microbiology Assays:</strong> Surface swab &amp; log-reduction benchmarks</div>
+              <div style="padding: 11px 14px; border-radius: 10px; background: rgba(255,255,255,0.08);"><strong>UV Optical Profiling:</strong> Dose uniformity &amp; safety interlock checks</div>
+              <div style="padding: 11px 14px; border-radius: 10px; background: rgba(255,255,255,0.08);"><strong>Endurance Cycling:</strong> Continuous public-venue stress testing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. MEET OUR FOUNDERS, TEAM & COLLABORATIONS
+       ========================================================= -->
+  <section id="team" class="section-pad" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Leadership &amp; R&amp;D</span>
+        <h2 class="section-title">Meet Our Founders</h2>
+      </div>
+
+      <div class="team-grid">
+        <div class="founder-card">
+          <div class="founder-head">
+            <div class="avatar-wrap">
+              <span id="anuragMonogram" class="avatar-monogram">A</span>
+              <img id="anuragPhoto" src="" alt="Anurag" class="avatar-photo hidden" />
+              <div class="avatar-hover-upload export-strip">
+                <input type="file" accept="image/*" class="native-file-overlay founder-photo-input" data-founder="anurag" aria-label="Upload Anurag photo" />
+                Upload Photo
+              </div>
+            </div>
+            <div>
+              <div style="font-size: 1.2rem; font-weight: 800; color: var(--brand-navy);">Anurag</div>
+              <div style="font-size: 0.76rem; font-weight: 700; color: var(--brand-blue); text-transform: uppercase;">Co-Founder &amp; CEO</div>
+            </div>
+          </div>
+          <p style="font-size: 0.92rem;">Drives product strategy, innovation and business development.</p>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-head">
+            <div class="avatar-wrap">
+              <span id="renukaMonogram" class="avatar-monogram">R</span>
+              <img id="renukaPhoto" src="" alt="Renuka" class="avatar-photo hidden" />
+              <div class="avatar-hover-upload export-strip">
+                <input type="file" accept="image/*" class="native-file-overlay founder-photo-input" data-founder="renuka" aria-label="Upload Renuka photo" />
+                Upload Photo
+              </div>
+            </div>
+            <div>
+              <div style="font-size: 1.2rem; font-weight: 800; color: var(--brand-navy);">Renuka</div>
+              <div style="font-size: 0.76rem; font-weight: 700; color: var(--brand-blue); text-transform: uppercase;">Co-Founder &amp; CTO</div>
+            </div>
+          </div>
+          <p style="font-size: 0.92rem;">Leads R&amp;D, product design and technology validation.</p>
+        </div>
+
+        <div class="team-highlight-card">
+          <div>
+            <h3 style="font-size: 1.28rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 10px;">Our Multidisciplinary Team</h3>
+            <p style="font-size: 0.92rem;">
+              Researchers, mechanical &amp; electronics engineers, and industrial designers working at the intersection of biotechnology, materials, and product innovation.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline-blue" onclick="openModal('teamModal')">Meet the Team →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collaborations" class="section-pad" style="padding-top: 16px; padding-bottom: 16px;">
+    <div class="container">
+      <div class="collab-banner">
+        <div style="max-width: 680px;">
+          <span class="eyebrow" style="color: #8CD6F3;">Academic &amp; Industry Partnerships</span>
+          <h2 style="font-size: clamp(1.6rem, 3vw, 2.15rem); font-weight: 800; margin-bottom: 10px;">Collaborate With Us</h2>
+          <p style="color: #DCEEF7;">
+            We welcome academic and industry collaborations for joint research, hardware prototyping, testing, and pilot deployments.
+          </p>
+          <div class="collab-badges">
+            <button type="button" class="collab-badge" onclick="prefillContact('Collaborations', 'Interested in Joint Research with HapiHygi Innovations.')">Joint Research</button>
+            <button type="button" class="collab-badge" onclick="prefillContact('Collaborations', 'Interested in Testing & Validation collaboration.')">Testing &amp; Validation</button>
+            <button type="button" class="collab-badge" onclick="prefillContact('Collaborations', 'Interested in Student Projects with HapiHygi Innovations.')">Student Projects</button>
+            <button type="button" class="collab-badge" onclick="prefillContact('Collaborations', 'Interested in Internship opportunities at HapiHygi Innovations.')">Internships</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-white" onclick="prefillContact('Collaborations', 'We would like to explore an academic or industry collaboration with HapiHygi Innovations Private Limited.')">
+          Collaborate Now →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. CONTACT US & WHITE FOOTER
+       ========================================================= -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Get in Touch</span>
+        <h2 class="section-title">Contact Us</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <div>
+            <h3 style="font-size: 1.28rem; font-weight: 800; color: var(--brand-navy); margin-bottom: 8px;">Let's Build Cleaner Spaces Together</h3>
+            <p style="font-size: 0.92rem;">
+              Reach out for Hygiseat deployments, 3D printing, CAD/PCB designing, product prototyping, or antimicrobial materials R&amp;D.
+            </p>
+          </div>
+
+          <a href="mailto:info@hapihygi.in" class="contact-item">
+            <span class="contact-item-icon" aria-hidden="true">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">Email</div>
+              <strong style="color: var(--brand-navy); font-size: 0.95rem;">info@hapihygi.in</strong>
+            </div>
+          </a>
+
+          <div class="contact-item">
+            <span class="contact-item-icon" aria-hidden="true">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </span>
+            <div>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">Location</div>
+              <strong style="color: var(--brand-navy); font-size: 0.95rem;">Gujarat, India</strong>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-navy);">Connect With Us</div>
+            <div class="social-row">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">in</a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">IG</a>
+              <button type="button" class="social-btn" onclick="openModal('videoModal')" aria-label="YouTube">▶</button>
+            </div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactName">Name *</label>
+              <input id="contactName" type="text" class="form-control" placeholder="Your full name" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email *</label>
+              <input id="contactEmail" type="email" class="form-control" placeholder="name@organization.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="inquiryTopic">Inquiry Topic</label>
+            <select id="inquiryTopic" class="form-control">
+              <option value="1. Hygiseat">1. Hygiseat</option>
+              <option value="2. 3D Printing">2. 3D Printing</option>
+              <option value="3. CAD Designing">3. CAD Designing</option>
+              <option value="4. PCB Designing">4. PCB Designing</option>
+              <option value="5. Prototype/Product Development">5. Prototype/Product Development</option>
+              <option value="6. Antibacterial & Water Repellent Materials">6. Antibacterial &amp; Water Repellent Materials</option>
+              <option value="Collaborations">Collaborations</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">Message *</label>
+            <textarea id="contactMessage" rows="4" class="form-control" placeholder="Tell us about your project, venue, or inquiry..." required></textarea>
+          </div>
+
+          <div id="formFeedback" class="form-feedback hidden"></div>
+
+          <button type="submit" class="btn btn-navy" style="width: 100%; padding: 14px;">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- White Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div id="footerLogoDropzone" class="logo-dropzone">
+            <input type="file" accept="image/*" class="native-file-overlay logo-file-input" aria-label="Upload company logo for footer" />
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0-12l-4 4m4-4l4 4" />
+            </svg>
+            <span class="logo-dropzone-title">Click, drop, or Ctrl+V logo</span>
+            <span class="logo-dropzone-sub">150 × 150px</span>
+          </div>
+
+          <div id="footerLogoUploadedWrap" class="logo-uploaded-wrap hidden">
+            <a href="#home" aria-label="HapiHygi Innovations Home">
+              <img id="footerLogoImg" src="" alt="HapiHygi Innovations Private Limited Logo" class="uploaded-logo-img" />
+            </a>
+          </div>
+
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 12px;">
+            Hygiene Innovation for Everyday Life
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#team">Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Portfolio Categories</h3>
+          <ul class="footer-links">
+            <li><a href="#portfolio" onclick="openCategoryGallery('hygiseat')">01. Hygiseat</a></li>
+            <li><a href="#portfolio" onclick="openCategoryGallery('3dprinting')">02. 3D Printing</a></li>
+            <li><a href="#portfolio" onclick="openCategoryGallery('cad')">03. CAD Designing</a></li>
+            <li><a href="#portfolio" onclick="openCategoryGallery('pcb')">04. PCB Designing</a></li>
+            <li><a href="#portfolio" onclick="openCategoryGallery('prototype')">05. Prototype/Product Development</a></li>
+            <li><a href="#portfolio" onclick="openCategoryGallery('materials')">06. Antibacterial &amp; Water Repellent Materials</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Connect</h3>
+          <ul class="footer-links" style="margin-bottom: 14px;">
+            <li><a href="mailto:info@hapihygi.in">info@hapihygi.in</a></li>
+            <li>Gujarat, India</li>
+          </ul>
+          <div class="social-row">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn">in</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">IG</a>
+            <button type="button" class="social-btn" onclick="openModal('videoModal')" aria-label="YouTube">▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="footer-bottom-inner">
+          <span>© 2026 HapiHygi Innovations Private Limited. All rights reserved.</span>
+          <button type="button" class="export-link export-strip" onclick="downloadStandaloneHTML()">Download HTML with Logo &amp; Photos</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       CATEGORY PHOTO GALLERY MODAL
+       ========================================================= -->
+  <div id="galleryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gmTitle">
+    <div class="modal-dialog gallery-dialog">
+      <div class="modal-header">
+        <div>
+          <span id="gmBadge" class="eyebrow" style="margin-bottom: 2px;">Portfolio 01</span>
+          <h3 id="gmTitle" style="font-size: 1.35rem; font-weight: 800;">Category Gallery</h3>
+        </div>
+        <div class="modal-header-actions">
+          <label class="upload-cat-btn export-strip">
+            <input type="file" id="categoryPhotoUploader" accept="image/*" multiple class="native-file-overlay" aria-label="Upload photos to this category" />
+            <span id="gmUploadLabel">+ Upload Photos to This Category</span>
+          </label>
+          <button type="button" class="modal-close" onclick="closeModal('galleryModal')" aria-label="Close gallery">×</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p id="gmDesc"></p>
+        <div id="gmSubtabs" class="gallery-subtabs"></div>
+        <div id="gmGrid" class="gallery-grid"></div>
+        <div style="display: flex; justify-content: flex-end; gap: 12px; padding-top: 8px; border-top: 1px solid var(--border-light);">
+          <button type="button" id="gmInquireBtn" class="btn btn-primary">Inquire About This Category →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL-SCREEN IMAGE LIGHTBOX
+       ========================================================= -->
+  <div id="lightboxModal" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Full Screen Image Viewer">
+    <div class="lightbox-topbar">
+      <span id="lbCounter">1 / 1</span>
+      <button type="button" class="modal-close" onclick="closeLightbox()" aria-label="Close lightbox" style="background: rgba(255,255,255,0.16); color: #FFFFFF;">×</button>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-prev" onclick="stepLightbox(-1)" aria-label="Previous photo">‹</button>
+    <div class="lightbox-stage">
+      <img id="lbImg" src="" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" onclick="stepLightbox(1)" aria-label="Next photo">›</button>
+    <div class="lightbox-bottombar">
+      <strong id="lbCaption" style="font-size: 0.95rem;"></strong>
+      <a id="lbDriveLink" href="#" target="_blank" rel="noopener noreferrer" class="lightbox-drive-link">Open Original in Drive ↗</a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STANDARD INFO MODALS (Video, Seat, Bottle, Story, Team)
+       ========================================================= -->
+  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="videoTitle" style="font-size: 1.2rem; font-weight: 800;">HapiHygi® — Innovation Showcase</h3>
+        <button type="button" class="modal-close" onclick="closeModal('videoModal')" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="background: linear-gradient(135deg, #122B3D, #1B7298); color: #FFFFFF; border-radius: 16px; padding: 48px 24px; text-align: center;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; color: #1B7298; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800;">▶</div>
+          <h4 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 8px;">Advancing Everyday Hygiene</h4>
+          <p style="font-size: 0.9rem; color: #DCEEF7; max-width: 440px; margin: 0 auto;">
+            Discover how HapiHygi Seat™, HapiHygi Bottle™, and our multidisciplinary engineering team build cleaner, safer spaces.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="seatModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="seatTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 2px;">Public Hygiene System</span>
+          <h3 id="seatTitle" style="font-size: 1.35rem; font-weight: 800;">HapiHygi Seat™</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('seatModal')" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <p>Engineered for high-traffic public restrooms, <strong>HapiHygi Seat™</strong> combines automated robotic antibacterial seat wiping with hydrophobic, antimicrobial self-cleaning surface engineering.</p>
+        <ul class="modal-highlights">
+          <li><span class="tech-dot" style="margin-top: 7px;"></span>Automated robotic antibacterial toilet seat cleaning cycle</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span>Antimicrobial, water-repellent self-cleaning coating</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span>Built for railway stations, hospitals, hotels, schools, and malls</li>
+        </ul>
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" onclick="closeModal('seatModal'); prefillContact('1. Hygiseat', 'I would like to request a demo for HapiHygi Seat™.');">Request Demo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="bottleModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bottleTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 2px;">Smart UV-C Hydration</span>
+          <h3 id="bottleTitle" style="font-size: 1.35rem; font-weight: 800;">HapiHygi Bottle™</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal('bottleModal')" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>HapiHygi Bottle™</strong> integrates 260–280 nm UV-C LED disinfection into a sleek, reusable bottle for effortless, chemical-free hydration anywhere.</p>
+        <ul class="modal-highlights">
+          <li><span class="tech-dot" style="margin-top: 7px;"></span>One-touch UV-C LED self-disinfection cycle</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span>Neutralizes odor-causing bacteria and inner-wall biofilm</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span>Sustainable alternative to single-use plastic bottles</li>
+        </ul>
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="button" class="btn btn-primary" onclick="closeModal('bottleModal'); prefillContact('General Inquiry', 'I would like to learn more about HapiHygi Bottle™.');">Inquire Now →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="storyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="storyTitle" style="font-size: 1.35rem; font-weight: 800;">The HapiHygi Journey</h3>
+        <button type="button" class="modal-close" onclick="closeModal('storyModal')" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <p>Founded in Gujarat, India, <strong>HapiHygi Innovations Private Limited</strong> bridges laboratory hygiene science and practical, everyday hardware.</p>
+        <ul class="modal-highlights">
+          <li><span class="tech-dot" style="margin-top: 7px;"></span><strong>Vision:</strong> Setting a trusted, science-driven standard for public and personal hygiene.</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span><strong>Mission:</strong> Building durable, sustainable antimicrobial and UV-C solutions for everyday life.</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span><strong>In-House Capabilities:</strong> Hygiseat robotics, 3D printing, CAD, PCB design, prototyping, and antimicrobial materials.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="teamModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="teamTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="teamTitle" style="font-size: 1.35rem; font-weight: 800;">Our Multidisciplinary Tracks</h3>
+        <button type="button" class="modal-close" onclick="closeModal('teamModal')" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <ul class="modal-highlights">
+          <li><span class="tech-dot" style="margin-top: 7px;"></span><strong>R&amp;D &amp; Biotechnology:</strong> Microbiological testing, UV-C photophysics, and validation.</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span><strong>Mechanical &amp; CAD Design:</strong> Parametric modeling, automated mechanisms, and 3D printing.</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span><strong>Electronics &amp; PCB Engineering:</strong> Embedded sensors, custom PCBs, and sealed enclosures.</li>
+          <li><span class="tech-dot" style="margin-top: 7px;"></span><strong>Materials Engineering:</strong> Hydrophobic, water-repellent, and antimicrobial surface formulations.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT (Complete Portfolio, Lightbox & Uploads)
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEYS = {
+        logo: 'hapihygi_logo_v5',
+        anurag: 'hapihygi_founder_anurag_v5',
+        renuka: 'hapihygi_founder_renuka_v5',
+        customPhotos: 'hapihygi_custom_cat_photos_v5'
+      };
+
+      function safeGet(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSet(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) {}
+      }
+      function safeRemove(key) {
+        try { window.localStorage.removeItem(key); } catch (e) {}
+      }
+
+      /* =========================================================
+         GOOGLE DRIVE IMAGE HELPERS & FALLBACK CHAIN
+         ========================================================= */
+      function driveUrlPrimary(id) {
+        return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w1200';
+      }
+      function driveUrlFallback1(id) {
+        return 'https://lh3.googleusercontent.com/d/' + id + '=w1200';
+      }
+      function driveUrlFallback2(id) {
+        return 'https://drive.google.com/uc?export=view&id=' + id;
+      }
+      function driveOpenUrl(id) {
+        return 'https://drive.google.com/file/d/' + id + '/view';
+      }
+
+      window.handleDriveImgError = function (imgEl, id, caption) {
+        var step = parseInt(imgEl.getAttribute('data-fb-step') || '0', 10);
+        if (step === 0) {
+          imgEl.setAttribute('data-fb-step', '1');
+          imgEl.src = driveUrlFallback1(id);
+        } else if (step === 1) {
+          imgEl.setAttribute('data-fb-step', '2');
+          imgEl.src = driveUrlFallback2(id);
+        } else {
+          var parent = imgEl.parentNode;
+          if (!parent) return;
+          var box = document.createElement('div');
+          box.className = 'drive-fallback';
+          box.innerHTML = '<span>' + (caption || 'Project Photo') + '</span><a href="' + driveOpenUrl(id) + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Open in Drive ↗</a>';
+          parent.replaceChild(box, imgEl);
+        }
+      };
+
+      /* =========================================================
+         CUSTOM SVG TECHNICAL VISUALS (CATEGORIES 1 & 6)
+         ========================================================= */
+      var HYGISEAT_SVG =
+        '<svg viewBox="0 0 360 200" fill="none" style="width:100%;height:100%;max-height:190px;">' +
+        '<rect x="12" y="10" width="336" height="180" rx="18" fill="#FFFFFF" stroke="#DCE8F0" stroke-width="2"/>' +
+        '<ellipse cx="130" cy="102" rx="54" ry="64" fill="#E6F2F8" stroke="#122B3D" stroke-width="3.5"/>' +
+        '<ellipse cx="130" cy="105" rx="30" ry="38" fill="#FFFFFF" stroke="#1B7298" stroke-width="2.5"/>' +
+        '<rect x="70" y="54" width="120" height="10" rx="5" fill="#1B7298"/>' +
+        '<line x1="76" y1="74" x2="184" y2="74" stroke="#2990BC" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+        '<rect x="208" y="34" width="122" height="132" rx="14" fill="#122B3D"/>' +
+        '<text x="222" y="58" fill="#8CD6F3" font-size="10" font-weight="700">HYGISEAT™ SYSTEM</text>' +
+        '<text x="222" y="80" fill="#FFFFFF" font-size="11" font-weight="700">• Robotic Wiper Arm</text>' +
+        '<text x="222" y="102" fill="#FFFFFF" font-size="11" font-weight="700">• UV-C Sanitization</text>' +
+        '<text x="222" y="124" fill="#FFFFFF" font-size="11" font-weight="700">• Antimicrobial Coat</text>' +
+        '<text x="222" y="146" fill="#8CD6F3" font-size="10" font-weight="600">Public Space Ready</text>' +
+        '</svg>';
+
+      var MATERIALS_SVG =
+        '<svg viewBox="0 0 360 200" fill="none" style="width:100%;height:100%;max-height:190px;">' +
+        '<rect x="12" y="10" width="336" height="180" rx="18" fill="#FFFFFF" stroke="#DCE8F0" stroke-width="2"/>' +
+        '<rect x="34" y="138" width="292" height="18" rx="6" fill="#122B3D"/>' +
+        '<rect x="34" y="126" width="292" height="10" rx="4" fill="#1B7298"/>' +
+        '<circle cx="122" cy="86" r="36" fill="url(#dropGrad)" stroke="#1B7298" stroke-width="2.5"/>' +
+        '<circle cx="110" cy="74" r="8" fill="#FFFFFF" fill-opacity="0.65"/>' +
+        '<path d="M122 124 L172 124" stroke="#122B3D" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<path d="M150 102 A28 28 0 0 1 158 124" stroke="#2990BC" stroke-width="2.5"/>' +
+        '<text x="194" y="64" fill="#122B3D" font-size="12" font-weight="800">Contact Angle &gt; 150°</text>' +
+        '<text x="194" y="84" fill="#1B7298" font-size="10.5" font-weight="700">Superhydrophobic Barrier</text>' +
+        '<text x="194" y="104" fill="#425A6C" font-size="10" font-weight="600">Active Antimicrobial Nano-Shield</text>' +
+        '<defs><radialGradient id="dropGrad" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#E6F2F8"/><stop offset="60%" stop-color="#2990BC"/><stop offset="100%" stop-color="#122B3D"/></radialGradient></defs>' +
+        '</svg>';
+
+      /* =========================================================
+         PORTFOLIO DATA — ALL 6 CATEGORIES & 74 REAL DRIVE PHOTOS
+         ========================================================= */
+      var PORTFOLIO_CATEGORIES = [
+        {
+          id: 'hygiseat',
+          num: '01',
+          title: 'Hygiseat',
+          filterLabel: '1. Hygiseat',
+          topic: '1. Hygiseat',
+          uploadLabel: '+ Upload Hygiseat Photos',
+          desc: 'Antibacterial automated robotic toilet seat cleaning and sanitization system engineered for high-traffic public spaces (railway stations, hospitals, hotels, schools, and malls).',
+          tags: ['Robotic Wiping', 'UV-C Disinfection', 'Public Restrooms'],
+          fallbackSvg: HYGISEAT_SVG,
+          photos: []
+        },
+        {
+          id: '3dprinting',
+          num: '02',
+          title: '3D Printing',
+          filterLabel: '2. 3D Printing',
+          topic: '2. 3D Printing',
+          uploadLabel: '+ Upload 3D Printing Photos',
+          desc: 'Functional FDM and rapid additive manufacturing for enclosures, mechanical gears, custom test fixtures, and end-use engineering parts.',
+          tags: ['3D Printed Parts & Functional Prototypes', 'FDM', 'Enclosures'],
+          photos: [
+            { id: '1p6UAdx1K_FkOI8Sk1NkE3oofPpriP3Oj', caption: '3D Printing Showcase 01', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '19P8iz44lqiFtvcNuOTGMjuoUpyDmU9lt', caption: '3D Printing Showcase 02', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1e9oJkK4tF55M5CNURg15R3Avk-2j0BOS', caption: '3D Printing Showcase 03', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1fCiuJ6NLNegWAI6OCg7U_Y5TwPnLoCoc', caption: '3D Printing Showcase 04', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1LtGLgP7nTTMIUlWh7e53uv-KtEMtIHta', caption: '3D Printing Showcase 05', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1-js-GoSdjQMfj0KwSsIltrFjoX6czhAM', caption: '3D Printing Showcase 06', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1mBjU8TtM5nPP_0ap4VdzMlqf5B4E1PD5', caption: '3D Printing Showcase 07', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '14xR3dQWp9HcSUfi6andEAhMDvQbJzR5i', caption: '3D Printing Showcase 08', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1KlQRrwaqnKvLOwAK9o3OesbE9LEZhnaC', caption: '3D Printing Showcase 09', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1kgoF9SDYtEABosamLWIRmKKmObMwBy8y', caption: '3D Printing Showcase 10', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1ZxLlb3aKaJzQFiHytVJECV2NPEinrUZ2', caption: '3D Printing Showcase 11', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1FSDpB-E5VJHSEk7lRvu651-LZMvEg2L4', caption: '3D Printing Showcase 12', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1Sxzmc3xXNmayx-qAlrqAxnmxtBM5m1Po', caption: '3D Printing Showcase 13', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '157ogZ8kUUfGRv4z9IFFzmP7bZgC34Z8a', caption: '3D Printing Showcase 14', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1W4ksLYpl0nGM_l3MmZdrxvrhkklQ5d1j', caption: '3D Printing Showcase 15', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1BrhIT9etnX2L57nguOU_82CyP23PJt5B', caption: '3D Printing Showcase 16', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1i0Mpd-TFtA1fwB_enxrr4SYNQKtgumLT', caption: '3D Printing Showcase 17', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1Pg2jAnnZpyb_XLgPSQYTXJO-pwzL5On_', caption: '3D Printing Showcase 18', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '15bbgcs1aA8OMgxAqFbpNllR-XX_19Ar9', caption: '3D Printing Showcase 19', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1yRjFTjPvcRsGyuXG2nSIinN6DL_21nEc', caption: '3D Printing Showcase 20', sub: '3D Printed Parts & Functional Prototypes' },
+            { id: '1ORhVW6J7JQ1b9CyIr9pNmFy5kyeMW0Ud', caption: '3D Printing Showcase 21', sub: '3D Printed Parts & Functional Prototypes' }
+          ]
+        },
+        {
+          id: 'cad',
+          num: '03',
+          title: 'CAD Designing',
+          filterLabel: '3. CAD Designing',
+          topic: '3. CAD Designing',
+          uploadLabel: '+ Upload CAD Photos',
+          desc: 'Precision 3D parametric CAD modeling, multi-part mechanical assemblies, 2D engineering drawings, GD&T specifications, and DFM optimization across 6 mechanical mechanisms.',
+          tags: ['Geneva Mechanism', 'Universal Joint', 'Variable Damper', 'Trammel', 'Wobbler', 'Cam & Follower'],
+          photos: [
+            { id: '1V7oNLXfWH1TXafL1cepkkCXbsKySDKti', caption: 'Geneva Drive View 1', sub: 'Geneva Mechanism' },
+            { id: '1auHLuSJ3VoaP0OeHM-YznfjNgZS5zcho', caption: 'Geneva Drive View 2', sub: 'Geneva Mechanism' },
+            { id: '1MdhxUK83HCFiGvNMSca7hDaw6vpjPfvd', caption: 'Geneva Drive View 3', sub: 'Geneva Mechanism' },
+            { id: '1efwYb11yaGAucK41bBJZ2CfNaMk7JKu4', caption: 'Geneva Drive View 4', sub: 'Geneva Mechanism' },
+            { id: '1aMXXFC8kWn0cyJ2Izz-IlntG5W8zx7K4', caption: 'Universal Joint View 1', sub: 'Universal Joint' },
+            { id: '1e3ElGJCmOYqV0iFP4o7AYGX5P8CNsTiS', caption: 'Universal Joint View 2', sub: 'Universal Joint' },
+            { id: '19sFEoUmU-7VQS0qOFIDukAayNbjABLZQ', caption: 'Universal Joint View 3', sub: 'Universal Joint' },
+            { id: '1KM92OBfscGzk1tMatLO650aLP6hac1fU', caption: 'Universal Joint View 4', sub: 'Universal Joint' },
+            { id: '1jsPtvELD1YVR7XzsDNIQzg-WvRtdmapU', caption: 'Variable Damper View 1', sub: 'Variable Damper' },
+            { id: '1enp5QV76b-ZWpfknlNjLr-wehODWZt1j', caption: 'Variable Damper View 2', sub: 'Variable Damper' },
+            { id: '1QxdeNmwPmYmnOtSKYjB7erFcELIz4byD', caption: 'Variable Damper View 3', sub: 'Variable Damper' },
+            { id: '17OM1VdZM0yBYvIOCa2-HeAJHY9Ej09BS', caption: 'Trammel View 1', sub: 'Trammel Mechanism' },
+            { id: '1deJOKXufEmjVMEx4Vw4sg91JCOKZbnsk', caption: 'Trammel View 2', sub: 'Trammel Mechanism' },
+            { id: '1Lc-syrZdFA3BF_9zOxb9tIy2PqrdJSQb', caption: 'Trammel View 3', sub: 'Trammel Mechanism' },
+            { id: '1yZ7rr_LWhfcg98L6DOw0S6fvHSdcwJ9u', caption: 'Wobbler View 1', sub: 'Wobbler Mechanism' },
+            { id: '1ihNgGI3BYM-oYOIc939OnzFajmVliyP8', caption: 'Wobbler View 2', sub: 'Wobbler Mechanism' },
+            { id: '1xmri9SVyqnROLFEAsOUF3kAyW3A63Y6b', caption: 'Wobbler View 3', sub: 'Wobbler Mechanism' },
+            { id: '1nJ5FGdn3yPLkmWXXo1fuPqs1LXxyI2m6', caption: 'Wobbler View 4', sub: 'Wobbler Mechanism' },
+            { id: '17zKnG7xqegTed3vdS3Q2En2x7OM6CEAC', caption: 'Cam & Follower View 1', sub: 'Cam & Follower Mechanism' },
+            { id: '1n1AI35GZRSS8CxYtphxZvwumxSUzpU0K', caption: 'Cam & Follower View 2', sub: 'Cam & Follower Mechanism' },
+            { id: '1lN1Uzros_BxxcJKILRULk1ro5vCiMlIV', caption: 'Cam & Follower View 3', sub: 'Cam & Follower Mechanism' }
+          ]
+        },
+        {
+          id: 'pcb',
+          num: '04',
+          title: 'PCB Designing',
+          filterLabel: '4. PCB Designing',
+          topic: '4. PCB Designing',
+          uploadLabel: '+ Upload PCB Photos',
+          desc: 'Custom schematic capture, multi-layer PCB layout, embedded microcontroller & sensor integration, and sealed hardware electronics.',
+          tags: ['PCB Fabrication & Embedded Control', 'Power & SD Module', 'Sensors'],
+          photos: [
+            { id: '1u6iC2WM-RZjv-zVpAtHXxuB4-fjvomvA', caption: 'Custom PCB Assembly 1', sub: 'PCB Fabrication & Embedded Control' },
+            { id: '1JvaK2Wf3fZt6SEgfinPrB4liwCKB4uaj', caption: 'Embedded Control Board (Microcontroller, Power & SD Module)', sub: 'PCB Fabrication & Embedded Control' },
+            { id: '1lLRjhZNCgc99kIZHx0Gffmny4EQvwq9x', caption: 'Custom PCB Assembly 3', sub: 'PCB Fabrication & Embedded Control' }
+          ]
+        },
+        {
+          id: 'prototype',
+          num: '05',
+          title: 'Prototype/Product Development',
+          filterLabel: '5. Prototype/Product Development',
+          topic: '5. Prototype/Product Development',
+          uploadLabel: '+ Upload Prototype Photos',
+          desc: 'End-to-end hardware product development from concept and electro-mechanical validation to pilot-ready functional units across 5 product lines.',
+          tags: ['UV-C Disinfection Project', 'Fire Extinguisher', 'Photo Frames', 'Flyer Holders', 'Card Holders'],
+          photos: [
+            { id: '1eW2ebKEVCp0UDk0BKt5Ma1dAVFaFRNbM', caption: 'UV-C Disinfection System Overview (15 High-Intensity UV LEDs)', sub: 'UV-C Disinfection Project' },
+            { id: '1lG8EnEG3W20f_XIz9eUIyxtJX8dd2ADK', caption: 'UV-C Disinfection Unit View 1', sub: 'UV-C Disinfection Project' },
+            { id: '1dsVCS9hAF5ACSp7LXRC4zvayoRm49bb3', caption: 'UV-C Disinfection Unit View 2', sub: 'UV-C Disinfection Project' },
+            { id: '1BCzWHMzYW813ia4MjOr0IjPvNji6RBBt', caption: 'UV-C Disinfection Unit View 3', sub: 'UV-C Disinfection Project' },
+            { id: '1kuhWxbq4b1Vze7o6r-putoZBwcplH0_4', caption: 'UV-C Disinfection Unit View 4', sub: 'UV-C Disinfection Project' },
+            { id: '1cngh5ZSpg0XTldjv-TUb_ToztVYvtdtQ', caption: 'UV-C Disinfection Unit View 5', sub: 'UV-C Disinfection Project' },
+            { id: '12V-dQtG3r8yYYkuKbP0kHV0ACPzlLbZF', caption: 'UV-C Disinfection Unit View 6', sub: 'UV-C Disinfection Project' },
+            { id: '1FjmvtkmIp_aBw7qdv_MBJ6tSbZLTaLk9', caption: 'UV-C Disinfection Unit View 7', sub: 'UV-C Disinfection Project' },
+            { id: '1NUNU-QMlMQqEmnBehZwPCKOXUXgf423b', caption: 'UV-C Disinfection Unit View 8', sub: 'UV-C Disinfection Project' },
+            { id: '180c7fThrOsg1679o-TX2aqkQAvTQwzAL', caption: 'UV-C Disinfection Unit View 9', sub: 'UV-C Disinfection Project' },
+            { id: '1Og1JbKUBRzbMtNuzADwAR4XU8CxGH_sT', caption: 'Fire Extinguisher Prototype 1', sub: 'Fire Extinguisher' },
+            { id: '1sXU7c-kh3B2a3aAmL-WQJACCin2ECJIe', caption: 'Fire Extinguisher Prototype 2', sub: 'Fire Extinguisher' },
+            { id: '1m0_rhi0K9REE95DsCso__mtpYXWZsa3X', caption: 'Fire Extinguisher Prototype 3', sub: 'Fire Extinguisher' },
+            { id: '1dbWLpA6iTdVtezZXIaBeQkQxFenpzpuH', caption: 'Custom Photo Frame 1', sub: 'Photo Frames' },
+            { id: '1cHr2JU1LG_hAVIbRNFpt0gcU1kmJf82L', caption: 'Custom Photo Frame 2', sub: 'Photo Frames' },
+            { id: '1VuKI6CrKAgcrA5BvAXtc9rp420np-1cu', caption: 'Custom Photo Frame 3', sub: 'Photo Frames' },
+            { id: '1_3nIwxVpNeoRPqi0JmywZpNA0fXX5qhv', caption: 'Custom Photo Frame 4', sub: 'Photo Frames' },
+            { id: '1jCg6UBJPv155iRT2oic-8M_PRp3H0YuA', caption: 'Custom Photo Frame 5', sub: 'Photo Frames' },
+            { id: '1Ue8uZmSUM2GNMsO2dCUCXDfnpyB1Nw4M', caption: 'Custom Photo Frame 6', sub: 'Photo Frames' },
+            { id: '1KsyPZ_Ah8b3mJijt8qCemYDFgYvJSDfs', caption: 'Custom Photo Frame 7', sub: 'Photo Frames' },
+            { id: '1dnG1O4__74E72vefgRQJRkIEiPv1Kufl', caption: 'Custom Photo Frame 8', sub: 'Photo Frames' },
+            { id: '1u12PMhWwRYqUinbt96vdI6YyucX7JtCY', caption: 'Custom Flyer Holder 1', sub: 'Flyer Holders' },
+            { id: '1R0OyCpD_Whkc814J7-F2M6jcZTD85XN1', caption: 'Custom Flyer Holder 2', sub: 'Flyer Holders' },
+            { id: '1ODQ2QezMLuadxpTnxU8EuAgWa0zStn_j', caption: 'Custom Flyer Holder 3', sub: 'Flyer Holders' },
+            { id: '1u28tKTPoc5x7u4nujGf9sgylVDaEDWYP', caption: 'Custom Flyer Holder 5', sub: 'Flyer Holders' },
+            { id: '1oV85hTlIDHYATWxcW0dIMJbKq_wffQL9', caption: 'Custom Card Holder 1', sub: 'Card Holders' },
+            { id: '1BI-LeZMDt9CGgJRyvjShM42M9lPXGAmT', caption: 'Custom Card Holder 2', sub: 'Card Holders' },
+            { id: '1HrK-swDocI0q_maT-GRPTezZEQ3O9IL0', caption: 'Custom Card Holder 3', sub: 'Card Holders' },
+            { id: '1RopNZI9hYy9VfP62bLCBZ3z_A7xvEyjS', caption: 'Custom Card Holder 4', sub: 'Card Holders' }
+          ]
+        },
+        {
+          id: 'materials',
+          num: '06',
+          title: 'Antibacterial and Water repellent materials',
+          filterLabel: '6. Antibacterial & Water Repellent Materials',
+          topic: '6. Antibacterial & Water Repellent Materials',
+          uploadLabel: '+ Upload Material / Lab Photos',
+          desc: 'Next-generation hydrophobic, self-cleaning, and antimicrobial surface coatings and material formulations engineered to inhibit microbial growth and repel moisture on high-touch surfaces.',
+          tags: ['Superhydrophobic Coatings', 'Antimicrobial Nano-Shield', 'Lab Validation'],
+          fallbackSvg: MATERIALS_SVG,
+          photos: []
+        }
+      ];
+
+      // Load custom user-uploaded category photos from localStorage
+      var customPhotosByCat = {};
+      try {
+        var rawCustom = safeGet(STORAGE_KEYS.customPhotos);
+        if (rawCustom) customPhotosByCat = JSON.parse(rawCustom) || {};
+      } catch (e) { customPhotosByCat = {}; }
+
+      function getCategoryPhotos(cat) {
+        var custom = customPhotosByCat[cat.id] || [];
+        return custom.concat(cat.photos);
+      }
+
+      /* =========================================================
+         RENDER PORTFOLIO FILTER PILLS & 6 CATEGORY CARDS
+         ========================================================= */
+      var activeFilter = 'all';
+      var filterContainer = document.getElementById('portfolioFilterPills');
+      var portfolioGrid = document.getElementById('portfolioGrid');
+
+      function renderFilterPills() {
+        filterContainer.innerHTML = '';
+        var allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'filter-pill' + (activeFilter === 'all' ? ' active' : '');
+        allBtn.textContent = 'All (6)';
+        allBtn.onclick = function () { activeFilter = 'all'; renderFilterPills(); renderPortfolioCards(); };
+        filterContainer.appendChild(allBtn);
+
+        PORTFOLIO_CATEGORIES.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-pill' + (activeFilter === cat.id ? ' active' : '');
+          btn.textContent = cat.filterLabel;
+          btn.onclick = function () { activeFilter = cat.id; renderFilterPills(); renderPortfolioCards(); };
+          filterContainer.appendChild(btn);
+        });
+      }
+
+      function renderPortfolioCards() {
+        portfolioGrid.innerHTML = '';
+        PORTFOLIO_CATEGORIES.forEach(function (cat) {
+          if (activeFilter !== 'all' && activeFilter !== cat.id) return;
+          var allPhotos = getCategoryPhotos(cat);
+          var card = document.createElement('article');
+          card.className = 'portfolio-card';
+
+          // Cover HTML
+          var coverHtml = '';
+          if (allPhotos.length > 0) {
+            var first = allPhotos[0];
+            var src = first.dataUrl ? first.dataUrl : driveUrlPrimary(first.id);
+            var errAttr = first.dataUrl ? '' : ' onerror="handleDriveImgError(this, \'' + first.id + '\', \'' + first.caption.replace(/'/g, '') + '\')"';
+            coverHtml = '<img src="' + src + '" alt="' + first.caption + '" referrerpolicy="no-referrer" loading="lazy"' + errAttr + ' />';
+          } else {
+            coverHtml = '<div class="portfolio-cover-svg">' + cat.fallbackSvg + '</div>';
+          }
+
+          var countText = allPhotos.length > 0 ? allPhotos.length + (allPhotos.length === 1 ? ' Photo' : ' Photos') : 'Technical Visual';
+
+          // Mini thumbnail strip (up to 4)
+          var thumbHtml = '';
+          if (allPhotos.length > 1) {
+            thumbHtml = '<div class="thumb-strip">';
+            allPhotos.slice(0, 4).forEach(function (p) {
+              var pSrc = p.dataUrl ? p.dataUrl : driveUrlPrimary(p.id);
+              var pErr = p.dataUrl ? '' : ' onerror="handleDriveImgError(this, \'' + p.id + '\', \'' + p.caption.replace(/'/g, '') + '\')"';
+              thumbHtml += '<div class="thumb-mini" onclick="openCategoryGallery(\'' + cat.id + '\')"><img src="' + pSrc + '" alt="' + p.caption + '" referrerpolicy="no-referrer" loading="lazy"' + pErr + ' /></div>';
+            });
+            thumbHtml += '</div>';
+          }
+
+          // Sub-project tags
+          var tagsHtml = '<div class="subproject-tags">';
+          cat.tags.forEach(function (t) {
+            tagsHtml += '<span class="subproject-tag">' + t + '</span>';
+          });
+          tagsHtml += '</div>';
+
+          card.innerHTML =
+            '<div class="portfolio-cover" onclick="openCategoryGallery(\'' + cat.id + '\')">' +
+              coverHtml +
+              '<span class="portfolio-badge-num">' + cat.num + '</span>' +
+              '<span class="portfolio-photo-count">' + countText + '</span>' +
+            '</div>' +
+            thumbHtml +
+            '<div class="portfolio-card-body">' +
+              '<h3>' + cat.title + '</h3>' +
+              '<p>' + cat.desc + '</p>' +
+              tagsHtml +
+              '<div class="portfolio-card-actions">' +
+                '<button type="button" class="btn btn-primary btn-sm" onclick="openCategoryGallery(\'' + cat.id + '\')">View Gallery →</button>' +
+                '<button type="button" class="btn btn-outline-navy btn-sm" onclick="prefillContact(\'' + cat.topic + '\', \'I would like to inquire about ' + cat.title.replace(/'/g, '') + '.\')">Inquire</button>' +
+              '</div>' +
+            '</div>';
+
+          portfolioGrid.appendChild(card);
+        });
+      }
+
+      /* =========================================================
+         CATEGORY GALLERY MODAL & SUB-PROJECT TABS
+         ========================================================= */
+      var currentGalleryCat = null;
+      var currentGallerySub = 'All';
+      var currentGalleryPhotos = [];
+
+      window.openCategoryGallery = function (catId) {
+        var cat = PORTFOLIO_CATEGORIES.find(function (c) { return c.id === catId; });
+        if (!cat) return;
+        currentGalleryCat = cat;
+        currentGallerySub = 'All';
+        document.getElementById('gmBadge').textContent = 'Portfolio ' + cat.num;
+        document.getElementById('gmTitle').textContent = cat.title;
+        document.getElementById('gmDesc').textContent = cat.desc;
+        document.getElementById('gmUploadLabel').textContent = cat.uploadLabel || '+ Upload Photos to This Category';
+        document.getElementById('gmInquireBtn').onclick = function () {
+          closeModal('galleryModal');
+          prefillContact(cat.topic, 'I would like to inquire about ' + cat.title + '.');
+        };
+        renderGalleryModalContent();
+        openModal('galleryModal');
+      };
+
+      function renderGalleryModalContent() {
+        if (!currentGalleryCat) return;
+        var allPhotos = getCategoryPhotos(currentGalleryCat);
+        var subtabsEl = document.getElementById('gmSubtabs');
+        var gridEl = document.getElementById('gmGrid');
+        subtabsEl.innerHTML = '';
+        gridEl.innerHTML = '';
+
+        // Collect unique sub-projects
+        var subs = [];
+        allPhotos.forEach(function (p) {
+          if (p.sub && subs.indexOf(p.sub) === -1) subs.push(p.sub);
+        });
+
+        if (subs.length > 1) {
+          var allTab = document.createElement('button');
+          allTab.type = 'button';
+          allTab.className = 'gallery-subtab' + (currentGallerySub === 'All' ? ' active' : '');
+          allTab.textContent = 'All (' + allPhotos.length + ')';
+          allTab.onclick = function () { currentGallerySub = 'All'; renderGalleryModalContent(); };
+          subtabsEl.appendChild(allTab);
+
+          subs.forEach(function (subName) {
+            var count = allPhotos.filter(function (p) { return p.sub === subName; }).length;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gallery-subtab' + (currentGallerySub === subName ? ' active' : '');
+            btn.textContent = subName + ' (' + count + ')';
+            btn.onclick = function () { currentGallerySub = subName; renderGalleryModalContent(); };
+            subtabsEl.appendChild(btn);
+          });
+        }
+
+        currentGalleryPhotos = currentGallerySub === 'All'
+          ? allPhotos
+          : allPhotos.filter(function (p) { return p.sub === currentGallerySub; });
+
+        if (currentGalleryPhotos.length === 0) {
+          gridEl.style.display = 'block';
+          gridEl.innerHTML =
+            '<div style="background: var(--ice-tint); border: 1.5px dashed var(--brand-blue); border-radius: 16px; padding: 32px; text-align: center;">' +
+              '<div style="max-width: 380px; margin: 0 auto 16px;">' + currentGalleryCat.fallbackSvg + '</div>' +
+              '<p style="font-size: 0.9rem; color: var(--brand-navy); font-weight: 700;">No custom photos uploaded yet for ' + currentGalleryCat.title + '.</p>' +
+              '<p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Use the <strong>' + currentGalleryCat.uploadLabel + '</strong> button in the top-right header to add your own local photos.</p>' +
+            '</div>';
+          return;
+        }
+
+        gridEl.style.display = 'grid';
+        currentGalleryPhotos.forEach(function (photo, idx) {
+          var item = document.createElement('div');
+          item.className = 'gallery-item';
+          item.onclick = function () { openLightbox(idx); };
+          var src = photo.dataUrl ? photo.dataUrl : driveUrlPrimary(photo.id);
+          var errAttr = photo.dataUrl ? '' : ' onerror="handleDriveImgError(this, \'' + photo.id + '\', \'' + photo.caption.replace(/'/g, '') + '\')"';
+          item.innerHTML =
+            '<div class="gallery-img-wrap">' +
+              '<img src="' + src + '" alt="' + photo.caption + '" referrerpolicy="no-referrer" loading="lazy"' + errAttr + ' />' +
+            '</div>' +
+            '<div class="gallery-caption">' +
+              '<span>' + photo.caption + '</span>' +
+              (photo.sub ? '<span class="sub-lbl">' + photo.sub + '</span>' : '') +
+            '</div>';
+          gridEl.appendChild(item);
+        });
+      }
+
+      // Upload local photos into the currently open category
+      document.getElementById('categoryPhotoUploader').addEventListener('change', function (e) {
+        if (!currentGalleryCat) return;
+        var files = Array.prototype.slice.call(e.target.files || []);
+        if (!files.length) return;
+        var catId = currentGalleryCat.id;
+        if (!customPhotosByCat[catId]) customPhotosByCat[catId] = [];
+
+        var remaining = files.length;
+        files.forEach(function (file) {
+          compressImageFile(file, function (dataUrl) {
+            customPhotosByCat[catId].unshift({
+              dataUrl: dataUrl,
+              caption: file.name.replace(/\.[^/.]+$/, ''),
+              sub: 'Uploaded Photo'
+            });
+            remaining--;
+            if (remaining === 0) {
+              safeSet(STORAGE_KEYS.customPhotos, JSON.stringify(customPhotosByCat));
+              renderPortfolioCards();
+              renderGalleryModalContent();
+            }
+          });
+        });
+        e.target.value = '';
+      });
+
+      /* =========================================================
+         FULL-SCREEN IMAGE LIGHTBOX
+         ========================================================= */
+      var lbIndex = 0;
+      var lbModal = document.getElementById('lightboxModal');
+      var lbImg = document.getElementById('lbImg');
+      var lbCaption = document.getElementById('lbCaption');
+      var lbCounter = document.getElementById('lbCounter');
+      var lbDriveLink = document.getElementById('lbDriveLink');
+
+      window.openLightbox = function (index) {
+        if (!currentGalleryPhotos.length) return;
+        lbIndex = index;
+        updateLightbox();
+        lbModal.classList.add('open');
+      };
+
+      window.closeLightbox = function () {
+        lbModal.classList.remove('open');
+      };
+
+      window.stepLightbox = function (delta) {
+        if (!currentGalleryPhotos.length) return;
+        lbIndex = (lbIndex + delta + currentGalleryPhotos.length) % currentGalleryPhotos.length;
+        updateLightbox();
+      };
+
+      function updateLightbox() {
+        var photo = currentGalleryPhotos[lbIndex];
+        if (!photo) return;
+        lbImg.removeAttribute('data-fb-step');
+        lbImg.onerror = photo.dataUrl ? null : function () {
+          handleDriveImgError(lbImg, photo.id, photo.caption);
+        };
+        lbImg.src = photo.dataUrl ? photo.dataUrl : driveUrlPrimary(photo.id);
+        lbImg.alt = photo.caption;
+        lbCaption.textContent = photo.caption + (photo.sub ? ' — ' + photo.sub : '');
+        lbCounter.textContent = (lbIndex + 1) + ' / ' + currentGalleryPhotos.length;
+        if (photo.id) {
+          lbDriveLink.href = driveOpenUrl(photo.id);
+          lbDriveLink.classList.remove('hidden');
+        } else {
+          lbDriveLink.classList.add('hidden');
+        }
+      }
+
+      lbModal.addEventListener('click', function (e) {
+        if (e.target === lbModal) closeLightbox();
+      });
+
+      /* =========================================================
+         INLINE 150PX LOGO UPLOAD (NAVBAR, FOOTER, CTRL+V, EXPORT)
+         ========================================================= */
+      var currentLogoObjectUrl = null;
+      var currentExportLogoDataUrl = null;
+      var hasUploadedLogo = false;
+
+      var navDropzone = document.getElementById('navLogoDropzone');
+      var footerDropzone = document.getElementById('footerLogoDropzone');
+      var navUploadedWrap = document.getElementById('navLogoUploadedWrap');
+      var footerUploadedWrap = document.getElementById('footerLogoUploadedWrap');
+      var navLogoImg = document.getElementById('navLogoImg');
+      var footerLogoImg = document.getElementById('footerLogoImg');
+      var dynamicFavicon = document.getElementById('dynamicFavicon');
+
+      function renderLogo(src) {
+        if (!src) return;
+        hasUploadedLogo = true;
+        navLogoImg.src = src;
+        footerLogoImg.src = src;
+        navDropzone.classList.add('hidden');
+        footerDropzone.classList.add('hidden');
+        navUploadedWrap.classList.remove('hidden');
+        footerUploadedWrap.classList.remove('hidden');
+        if (dynamicFavicon) dynamicFavicon.href = src;
+      }
+
+      function compressImageFile(file, callback) {
+        try {
+          if (file.type === 'image/svg+xml') {
+            var svgReader = new FileReader();
+            svgReader.onload = function (ev) {
+              if (ev.target && ev.target.result) callback(ev.target.result);
+            };
+            svgReader.readAsDataURL(file);
+            return;
+          }
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var rawUrl = ev.target && ev.target.result;
+            if (!rawUrl) return;
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var maxDim = 900;
+                var w = img.naturalWidth || img.width;
+                var h = img.naturalHeight || img.height;
+                if (w > maxDim || h > maxDim) {
+                  var ratio = Math.min(maxDim / w, maxDim / h);
+                  w = Math.round(w * ratio);
+                  h = Math.round(h * ratio);
+                }
+                var canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                var mime = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+                callback(canvas.toDataURL(mime, 0.88));
+              } catch (e) { callback(rawUrl); }
+            };
+            img.onerror = function () { callback(rawUrl); };
+            img.src = rawUrl;
+          };
+          reader.readAsDataURL(file);
+        } catch (e) {}
+      }
+
+      function handleLogoFile(file) {
+        if (!file || (file.type && file.type.indexOf('image/') !== 0)) return;
+        try {
+          if (currentLogoObjectUrl) URL.revokeObjectURL(currentLogoObjectUrl);
+          currentLogoObjectUrl = URL.createObjectURL(file);
+          renderLogo(currentLogoObjectUrl);
+        } catch (e) {}
+        compressImageFile(file, function (dataUrl) {
+          currentExportLogoDataUrl = dataUrl;
+          safeSet(STORAGE_KEYS.logo, dataUrl);
+        });
+      }
+
+      window.removeLogo = function () {
+        hasUploadedLogo = false;
+        currentExportLogoDataUrl = null;
+        if (currentLogoObjectUrl) {
+          try { URL.revokeObjectURL(currentLogoObjectUrl); } catch (e) {}
+          currentLogoObjectUrl = null;
+        }
+        navLogoImg.src = '';
+        footerLogoImg.src = '';
+        navUploadedWrap.classList.add('hidden');
+        footerUploadedWrap.classList.add('hidden');
+        navDropzone.classList.remove('hidden');
+        footerDropzone.classList.remove('hidden');
+        safeRemove(STORAGE_KEYS.logo);
+      };
+
+      document.querySelectorAll('.logo-file-input').forEach(function (input) {
+        input.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (file) handleLogoFile(file);
+          e.target.value = '';
+        });
+      });
+
+      ['dragover', 'drop'].forEach(function (evtName) {
+        window.addEventListener(evtName, function (e) { e.preventDefault(); });
+      });
+
+      [navDropzone, footerDropzone].forEach(function (zone) {
+        ['dragenter', 'dragover'].forEach(function (evt) {
+          zone.addEventListener(evt, function (e) {
+            e.preventDefault(); e.stopPropagation(); zone.classList.add('drop-active');
+          });
+        });
+        ['dragleave', 'drop'].forEach(function (evt) {
+          zone.addEventListener(evt, function (e) {
+            e.preventDefault(); e.stopPropagation(); zone.classList.remove('drop-active');
+          });
+        });
+        zone.addEventListener('drop', function (e) {
+          var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleLogoFile(file);
+        });
+      });
+
+      window.addEventListener('paste', function (e) {
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].type && items[i].type.indexOf('image/') === 0) {
+            var file = items[i].getAsFile();
+            if (file) { handleLogoFile(file); break; }
+          }
+        }
+      });
+
+      // Founder avatar hover upload
+      function setFounderPhoto(key, src) {
+        var img = document.getElementById(key + 'Photo');
+        var mono = document.getElementById(key + 'Monogram');
+        if (img && mono && src) {
+          img.src = src;
+          img.classList.remove('hidden');
+          mono.classList.add('hidden');
+        }
+      }
+
+      document.querySelectorAll('.founder-photo-input').forEach(function (input) {
+        input.addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          var key = input.getAttribute('data-founder');
+          if (!file || !key) return;
+          try { setFounderPhoto(key, URL.createObjectURL(file)); } catch (err) {}
+          compressImageFile(file, function (dataUrl) { safeSet(STORAGE_KEYS[key], dataUrl); });
+          e.target.value = '';
+        });
+      });
+
+      // Export standalone HTML with embedded logo & uploaded photos
+      window.downloadStandaloneHTML = function () {
+        var clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('.export-strip').forEach(function (el) { el.remove(); });
+        if (hasUploadedLogo && currentExportLogoDataUrl) {
+          var cNav = clone.querySelector('#navLogoImg');
+          var cFoot = clone.querySelector('#footerLogoImg');
+          var cFav = clone.querySelector('#dynamicFavicon');
+          if (cNav) cNav.setAttribute('src', currentExportLogoDataUrl);
+          if (cFoot) cFoot.setAttribute('src', currentExportLogoDataUrl);
+          if (cFav) cFav.setAttribute('href', currentExportLogoDataUrl);
+          var cNavDrop = clone.querySelector('#navLogoDropzone');
+          var cFootDrop = clone.querySelector('#footerLogoDropzone');
+          if (cNavDrop) cNavDrop.remove();
+          if (cFootDrop) cFootDrop.remove();
+        }
+        var htmlText = '<!DOCTYPE html>\n' + clone.outerHTML;
+        var blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+
+      /* =========================================================
+         MODALS, TABS, DRAWER, CONTACT FORM & SCROLLSPY
+         ========================================================= */
+      window.openModal = function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeModal = function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (b) {
+        b.addEventListener('click', function (e) { if (e.target === b) closeModal(b.id); });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (lbModal.classList.contains('open')) {
+          if (e.key === 'ArrowRight') stepLightbox(1);
+          else if (e.key === 'ArrowLeft') stepLightbox(-1);
+          else if (e.key === 'Escape') closeLightbox();
+          return;
+        }
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(function (m) { closeModal(m.id); });
+          closeDrawer();
+        }
+      });
+
+      var mobileDrawer = document.getElementById('mobileDrawer');
+      function openDrawer() {
+        mobileDrawer.classList.add('open');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      document.getElementById('openMobileMenu').addEventListener('click', openDrawer);
+      document.getElementById('closeMobileMenu').addEventListener('click', closeDrawer);
+      mobileDrawer.addEventListener('click', function (e) { if (e.target === mobileDrawer) closeDrawer(); });
+      document.querySelectorAll('.mobile-link').forEach(function (l) { l.addEventListener('click', closeDrawer); });
+
+      // Technology Tabs
+      var tabBtns = document.querySelectorAll('.tech-tab-btn');
+      var tabPanels = document.querySelectorAll('.tech-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', String(active));
+          });
+          tabPanels.forEach(function (p) { p.classList.toggle('hidden', p.id !== 'tab-' + target); });
+        });
+      });
+
+      // Prefill Contact Form
+      window.prefillContact = function (topic, msg) {
+        var topicEl = document.getElementById('inquiryTopic');
+        var msgEl = document.getElementById('contactMessage');
+        if (topicEl && topic) topicEl.value = topic;
+        if (msgEl && msg) msgEl.value = msg;
+        var sec = document.getElementById('contact');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(function () {
+          var nameEl = document.getElementById('contactName');
+          if (nameEl) nameEl.focus();
+        }, 450);
+      };
+
+      // Contact Form Submit
+      var contactForm = document.getElementById('contactForm');
+      var formFeedback = document.getElementById('formFeedback');
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('contactName').value.trim();
+        var email = document.getElementById('contactEmail').value.trim();
+        var message = document.getElementById('contactMessage').value.trim();
+        if (!name || !email || !message) {
+          formFeedback.textContent = 'Please fill in all required fields marked with *.';
+          formFeedback.className = 'form-feedback error';
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          formFeedback.textContent = 'Please enter a valid email address.';
+          formFeedback.className = 'form-feedback error';
+          return;
+        }
+        formFeedback.textContent = 'Thank you, ' + name + '! Your inquiry has been received. Our team at HapiHygi Innovations will contact you at ' + email + ' shortly.';
+        formFeedback.className = 'form-feedback success';
+        contactForm.reset();
+      });
+
+      // Active Nav Scrollspy
+      var navLinks = document.querySelectorAll('.nav-link');
+      var sections = document.querySelectorAll('section[id]');
+      if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.getAttribute('id');
+              navLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-section') === id); });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        sections.forEach(function (s) { spy.observe(s); });
+      }
+
+      // Initialize Saved Media & Portfolio UI
+      var savedLogo = safeGet(STORAGE_KEYS.logo);
+      if (savedLogo) { currentExportLogoDataUrl = savedLogo; renderLogo(savedLogo); }
+      var savedAnurag = safeGet(STORAGE_KEYS.anurag);
+      if (savedAnurag) setFounderPhoto('anurag', savedAnurag);
+      var savedRenuka = safeGet(STORAGE_KEYS.renuka);
+      if (savedRenuka) setFounderPhoto('renuka', savedRenuka);
+
+      renderFilterPills();
+      renderPortfolioCards();
+    })();
+  </script>
+</body>
+</html>
